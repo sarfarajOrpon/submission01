@@ -1,26 +1,125 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background-start-rgb: 2, 6, 23;
+  --background-end-rgb: 13, 48, 70;
+  --foreground-rgb: 255, 255, 255;
+  --primary-glow: 37, 99, 235;
+  --secondary-glow: 236, 72, 153;
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --input-border: rgba(255, 255, 255, 0.1);
+  --card-bg: rgba(17, 24, 39, 0.7);
+  --card-border: rgba(255, 255, 255, 0.1);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom right,
+      rgb(var(--background-start-rgb)),
+      rgb(var(--background-end-rgb))
+    )
+    no-repeat;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 20px;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.btn-primary {
+  @apply font-semibold py-3 px-6 rounded-lg transition-all duration-300 ease-in-out;
+  background-image: linear-gradient(to right, rgb(var(--primary-glow)), rgb(var(--secondary-glow)));
+  background-size: 200% 100%;
+  box-shadow: 0 0 20px rgba(var(--primary-glow), 0.5);
+}
+
+.btn-primary:hover {
+  background-position: right center;
+  box-shadow: 0 0 30px rgba(var(--secondary-glow), 0.7);
+}
+
+.btn-secondary {
+  @apply font-semibold py-3 px-6 rounded-lg transition-all duration-300;
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.form-input {
+  @apply w-full px-4 py-3 border rounded-lg focus:ring-2 transition-all duration-300;
+  background-color: var(--input-bg);
+  border-color: var(--input-border);
+  color: rgb(var(--foreground-rgb));
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: rgba(var(--primary-glow), 0.8);
+  box-shadow: 0 0 15px rgba(var(--primary-glow), 0.4);
+}
+
+.input-error {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+}
+
+.progress-bar {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.progress-bar-fill {
+  background-image: linear-gradient(to right, rgb(var(--primary-glow)), rgb(var(--secondary-glow)));
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Remove default arrows from number inputs */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* Custom Checkbox */
+.custom-checkbox {
+  @apply h-5 w-5 rounded border-2 transition-all duration-200;
+  border-color: var(--input-border);
+  background-color: transparent;
+}
+.custom-checkbox:checked {
+  background-image: linear-gradient(to right, rgb(var(--primary-glow)), rgb(var(--secondary-glow)));
+  border-color: transparent;
+}
+
+/* Custom Radio */
+.custom-radio {
+  @apply h-5 w-5 rounded-full border-2 transition-all duration-200;
+  border-color: var(--input-border);
+  background-color: transparent;
+}
+.custom-radio:checked {
+  border-color: rgb(var(--primary-glow));
+  background-color: transparent;
+  box-shadow: inset 0 0 0 4px rgb(var(--primary-glow));
 }
