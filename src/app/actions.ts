@@ -2,22 +2,28 @@
 
 import admin from 'firebase-admin';
 
+const FIREBASE_PROJECT_ID = process.env.FIREBASE_PROJECT_ID;
+const FIREBASE_CLIENT_EMAIL = process.env.FIREBASE_CLIENT_EMAIL;
+const FIREBASE_PRIVATE_KEY = process.env.FIREBASE_PRIVATE_KEY;
+
 // Initialize Firebase Admin SDK
 if (!admin.apps.length) {
+  if (!FIREBASE_PROJECT_ID || !FIREBASE_CLIENT_EMAIL || !FIREBASE_PRIVATE_KEY) {
+    throw new Error('Missing Firebase environment variables');
+  }
   admin.initializeApp({
-    // NOTE: Replace with your Firebase project's credentials
     credential: admin.credential.cert({
-      projectId: process.env.FIREBASE_PROJECT_ID,
-      clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-      privateKey: process.env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, '\n'),
+      projectId: FIREBASE_PROJECT_ID,
+      clientEmail: FIREBASE_CLIENT_EMAIL,
+      privateKey: FIREBASE_PRIVATE_KEY.replace(/\\n/g, '\n'),
     }),
-    databaseURL: `https://console.firebase.google.com/project/${process.env.FIREBASE_PROJECT_ID}.firebaseio.com`,
+    databaseURL: `https://console.firebase.google.com/project/${FIREBASE_PROJECT_ID}.firebaseio.com`,
   });
 }
 
 const db = admin.firestore();
 
-export async function saveProfile(formData, userId) {
+export async function saveProfile(formData: any, userId: any) {
   try {
     const docRef = await db.collection('profiles').add({
         ...formData,
@@ -31,7 +37,7 @@ export async function saveProfile(formData, userId) {
   }
 }
 
-export async function getProfile(userId) {
+export async function getProfile(userId: any) {
     try {
         const querySnapshot = await db.collection('profiles').where('userId', '==', userId).limit(1).get();
         if (querySnapshot.empty) {
